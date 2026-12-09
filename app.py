@@ -29,3 +29,17 @@ st.caption("Stanley Park, Vancouver")
 st.header("4. Globos")
 if st.button("¡Lanzar globos!"):
     st.balloons()
+
+# 5. Datos curiosos de Yucatán
+st.header("5. Datos curiosos de Yucatán")
+datos_curiosos = [
+    "Chichén Itzá, la antigua ciudad maya de Yucatán, fue elegida en 2007 "
+    "como una de las Nuevas Siete Maravillas del Mundo.",
+    "Bajo el norte de Yucatán está enterrado el cráter de Chicxulub, que dejó "
+    "el asteroide que hace unos 66 millones de años contribuyó a la extinción "
+    "de los dinosaurios.",
+    "Yucatán casi no tiene ríos en la superficie: el agua corre bajo tierra y "
+    "aflora en miles de cenotes, pozos naturales que los mayas consideraban sagrados.",
+]
+for dato in datos_curiosos:
+    st.markdown(f"- {dato}")
