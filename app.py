@@ -10,22 +10,22 @@ nombre = st.text_input("¿Cómo te llamas?")
 if nombre:
     st.success(f"¡Hola, {nombre}! Gracias por visitar mi app.")
 
-# 2. Gráfica de líneas controlada por un deslizador, en azul y rojo
-st.header("2. Gráfica de líneas")
+# 2. Gráfica de barras por día de la semana, cada barra de un color
+st.header("2. Gráfica de barras")
 n = st.slider("Elige un número", min_value=1, max_value=10, value=5)
 datos = pd.DataFrame(
     {
-        "Azul": [n * i for i in range(1, 6)],
-        "Rojo": [n * (6 - i) for i in range(1, 6)],
-    },
-    index=["A", "B", "C", "D", "E"],
+        "día": ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"],
+        "valor": [n * i for i in [3, 5, 2, 6, 4, 7, 1]],
+        "color": ["#E63946", "#F4A261", "#E9C46A", "#2A9D8F", "#457B9D", "#6A4C93", "#FF6FB5"],
+    }
 )
-st.line_chart(datos, color=["#0033A0", "#D50032"])
+st.bar_chart(datos, x="día", y="valor", color="color", sort=False)
 
 # 3. Mapa de Stanley Park, Vancouver
 st.header("3. Mapa")
 lugar = pd.DataFrame({"lat": [49.3043], "lon": [-123.1443]})
-st.map(lugar, zoom=12)
+st.map(lugar, zoom=12, color="#6A4C93", size=300)
 st.caption("Stanley Park, Vancouver")
 
 # 4. Globos
