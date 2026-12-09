@@ -10,14 +10,17 @@ nombre = st.text_input("¿Cómo te llamas?")
 if nombre:
     st.success(f"¡Hola, {nombre}! Gracias por visitar mi app.")
 
-# 2. Gráfica de barras controlada por un deslizador
-st.header("2. Gráfica de barras")
+# 2. Gráfica de líneas controlada por un deslizador, en azul y rojo
+st.header("2. Gráfica de líneas")
 n = st.slider("Elige un número", min_value=1, max_value=10, value=5)
 datos = pd.DataFrame(
-    {"valor": [n * i for i in range(1, 6)]},
+    {
+        "Azul": [n * i for i in range(1, 6)],
+        "Rojo": [n * (6 - i) for i in range(1, 6)],
+    },
     index=["A", "B", "C", "D", "E"],
 )
-st.bar_chart(datos)
+st.line_chart(datos, color=["#0033A0", "#D50032"])
 
 # 3. Mapa de Stanley Park, Vancouver
 st.header("3. Mapa")
